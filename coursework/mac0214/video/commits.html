@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="variables.css">
+    <style>
+        :root {
+            --glow: #E8923A;
+        }
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        main {
+            margin: 0 auto;
+            padding: 32px 20px 48px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 14px
+        }
+
+        .card {
+            grid-column: span 2;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+
+            img {
+                min-height: 124px;
+                height: 124px;
+            }
+        }
+
+        .name {
+            font-size: .9rem;
+            font-weight: 600
+        }
+
+        .num {
+            font-variant-numeric: tabular-nums;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -.02em
+        }
+
+        .lbl {
+            font-size: .72rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-top: -6px
+        }
+
+        .hl {
+            grid-column: span 5;
+            padding: 32px 16px;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 0 4px var(--glow), 0 12px 32px var(--glow);
+
+            img {
+                min-height: 256px;
+                height: 256px;
+            }
+        }
+
+        .hl .num {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            color: var(--accent)
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: .8rem;
+            color: var(--muted)
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section class="grid" id="grid"></section>
+        <p class="note">Número de commits de cada projeto na data em que o ArKanjo foi executado sobre ele.</p>
+    </main>
+    <script>
+        var projects = [
+            {
+                name: "Kernel Linux (linux)",
+                commits: 1482919,
+                hl: true,
+                figure: "tux"
+            },
+            {
+                name: "LLVM (llvm-project)",
+                commits: 597964,
+                hl: true,
+                figure: "llvm"
+            },
+            {
+                name: "NGINX",
+                commits: 8721,
+                figure: 'nginx'
+            },
+            {
+                name: "Git",
+                commits: 82305,
+                figure: "git"
+            },
+            {
+                name: "Apache HTTP Server",
+                commits: 35201,
+                figure: "httpd"
+            },
+            {
+                name: "CPython",
+                commits: 133250,
+                figure: "python"
+            },
+            {
+                name: "GIMP",
+                commits: 8721,
+                figure: "gimp"
+            }
+        ];
+
+        var fmt = new Intl.NumberFormat("pt-BR");
+        var grid = document.getElementById("grid");
+
+        projects.forEach(function (p) {
+            const figure = Object.keys(p).includes("figure")
+                ? `<img src="${p.figure}.png" />`
+                : '<svg viewBox="0 0 48 48" role="img" aria-label="Logo ' + p.name + '">' + p.icon + '</svg>'
+            var el = document.createElement("article");
+            el.className = "card" + (p.hl ? " hl" : "");
+            el.innerHTML =
+                figure +
+                '<div class="name">' + p.name + '</div>' +
+                '<div class="num" data-target="' + p.commits + '">0</div>' +
+                '<div class="lbl">commits</div>';
+            grid.appendChild(el);
+        });
+
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function run() {
+            var nums = document.querySelectorAll(".num");
+            var start = null, dur = 2600;
+            function frame(t) {
+                if (start === null) start = t;
+                var k = Math.min((t - start) / dur, 1);
+                var e = -(Math.cos(Math.PI * k) - 1) / 2;
+                nums.forEach(function (n) {
+                    n.textContent = fmt.format(Math.round(+n.dataset.target * (reduce ? 1 : e)));
+                });
+                if (k < 1) requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        }
+        setTimeout(run, 5000);
+    </script>
+</body>
+
+</html>

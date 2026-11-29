@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="variables.css">
+    <style>
+        html, body {
+            margin: 0;
+            height: 100%;
+            background: var(--bg);
+            color: var(--fg);
+            overflow: hidden;
+        }
+        #braces {
+            position: absolute;
+            inset: 4vh 3vw;
+            margin: 0;
+            font-size: 13px;
+            line-height: 1;
+            word-break: break-all;
+            color: var(--accent);
+            transition: color .2s;
+            white-space: pre-line;
+            overflow-wrap: break-word;
+        }
+        body.dead #braces {
+            color: var(--red);
+        }
+        #hud {
+            position: absolute;
+            left: 50%;
+            bottom: 7vh;
+            transform: translateX(-50%);
+            min-width: 46vw;
+            padding: 2.2vh 2.4vw;
+            text-align: left;
+            background: rgba(14, 26, 32, .92);
+            border: 2px solid var(--accent);
+        }
+        body.dead #hud {
+            border-color: var(--red);
+        }
+        #file {
+            font-size: clamp(14px, 1.5vw, 26px);
+            opacity: .85;
+        }
+        #count {
+            font-size: clamp(36px, 5.4vw, 92px);
+            color: var(--accent2);
+            margin-top: .6vh;
+        }
+        #bt {
+            margin-top: 1.6vh;
+            font-size: clamp(14px, 1.6vw, 28px);
+            line-height: 1.35;
+            color: var(--fg);
+        }
+        #bt .hot {
+            color: var(--red);
+            font-weight: 700;
+        }
+        #bt[hidden] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <pre id="braces" aria-hidden="true"></pre>
+    <div id="hud">
+        <div id="file">clang/test/Parser/parser_overflow.c</div>
+        <div id="count">{ × 1</div>
+            <div id="bt" hidden>
+                <div class="hot">#13438 TreeSitterParser::collect_functions()</div>
+                <div>#13437 TreeSitterParser::collect_functions()</div>
+                <div>#13436 TreeSitterParser::collect_functions()</div>
+                <div>…</div>
+            </div>
+        </div>
+
+        <script>
+            const N = 16384;
+            const DURATION = 7000; // ms de aceleração
+            const braces = document.getElementById("braces");
+            const count = document.getElementById("count");
+            const bt = document.getElementById("bt");
+            const fmt = n => n.toLocaleString("pt-BR");
+
+            function draw(depth) {
+                braces.textContent = "{".repeat(depth);
+                count.textContent = "{ × " + fmt(depth);
+            }
+
+            function finish() {
+                draw(N);
+                document.body.classList.add("dead");
+                bt.hidden = false;
+            }
+
+            function run() {
+                document.body.classList.remove("dead");
+                bt.hidden = true;
+                if (matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+                let t0 = null;
+                (function frame(t) {
+                    t0 ??= t;
+                    const p = Math.min((t - t0) / DURATION, 1);
+                    draw(Math.max(1, Math.floor(N * Math.pow(p, 2.2))));
+                    p < 1 ? requestAnimationFrame(frame) : finish();
+                })(performance.now());
+            }
+
+            addEventListener("keydown", e => { if (e.key.toLowerCase() === "r") run(); });
+            run();
+        </script>
+    </body>
+    </html>

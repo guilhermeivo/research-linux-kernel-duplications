@@ -1,0 +1,99 @@
+\documentclass{beamer}
+
+\usepackage{mstyle-slides}
+
+\usepackage[brazil]{babel}
+
+\usepackage{fontspec}
+
+\setsansfont{JetBrains Mono}
+\setmonofont{JetBrains Mono}
+
+\definecolor{title}{HTML}{E8923A}
+\definecolor{text}{HTML}{E8EEF0}
+\definecolor{teal}{HTML}{0E1A20}
+
+\setbeamercolor{title}{fg=title}
+\setbeamercolor{background canvas}{bg=teal}
+\setbeamercolor{normal text}{fg=text}
+\setbeamercolor{math text}{fg=text}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.4cm}
+    \color{title}
+    \textbf{\insertframetitle}
+    \par
+}
+
+\setbeamertemplate{itemize item}{\color{title}\large\textbullet}
+\setbeamertemplate{itemize subitem}{\color{title}\small\textbullet}
+\setbeamertemplate{itemize subsubitem}{\color{title}\tiny\textbullet}
+
+\setbeamertemplate{page number in head/foot}{}
+\setbeamertemplate{footline}{}
+
+\setbeamersize{text margin left=2mm, text margin right=2mm}
+
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{fit}
+\usetikzlibrary{positioning,arrows.meta}
+
+\newcommand{\ark}{\textsc{ArKanjo}}
+
+\definecolor{v070}{HTML}{2C6478}
+
+\newcommand{\dest}[1]{\textcolor{title}{\textbf{#1}}}
+
+\begin{document}
+
+\begin{frame}{Próximos passos: cache e lançamento}
+\vspace{0.3cm}
+\begin{itemize}[<+->]
+    \setlength{\itemsep}{14pt}
+    \item incluir a \dest{assinatura da função} na identidade do cache
+    \begin{itemize}
+        \item resolve a \dest{colisão}
+    \end{itemize}
+    \item concluir o \dest{armazenamento binário}
+    \begin{itemize}
+        \item lançar a \dest{0.7.0}
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Próximos passos: triagem e visualizações}
+\vspace{0.3cm}
+\begin{itemize}[<+->]
+    \setlength{\itemsep}{14pt}
+    \item \dest{confirmar manualmente} os casos da triagem
+    \begin{itemize}
+        \item submeter os que se confirmarem
+    \end{itemize}
+    \item completar as visualizações
+    \begin{itemize}
+        \item matriz de dispersão de clones
+        \item \emph{hierarchical edge bundling} em 3D
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Próximos passos: pendências}
+\vspace{0.3cm}
+\begin{itemize}[<+->]
+    \setlength{\itemsep}{14pt}
+    \item investigar a \dest{falha no GIMP} durante a execução
+    \item implementar a \dest{exclusão de arquivos}
+    \item implementar os \dest{metadados do repositório}
+\end{itemize}
+\end{frame}
+
+\end{document}
+
+% lualatex slides.tex
+% magick -density 300 slides.pdf -quality 100 slide-%02d.png

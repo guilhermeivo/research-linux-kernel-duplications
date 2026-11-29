@@ -1,0 +1,81 @@
+\documentclass{beamer}
+
+\usepackage{mstyle-slides}
+
+\usepackage[brazil]{babel}
+
+\usepackage{fontspec}
+
+\setsansfont{JetBrains Mono}
+\setmonofont{JetBrains Mono}
+
+\definecolor{title}{HTML}{E8923A}
+\definecolor{text}{HTML}{E8EEF0}
+\definecolor{teal}{HTML}{0E1A20}
+
+\setbeamercolor{title}{fg=title}
+\setbeamercolor{background canvas}{bg=teal}
+\setbeamercolor{normal text}{fg=text}
+\setbeamercolor{math text}{fg=text}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.4cm}
+    \color{title}
+    \textbf{\insertframetitle}
+    \par
+}
+
+\setbeamertemplate{itemize item}{\color{title}\large\textbullet}
+\setbeamertemplate{itemize subitem}{\color{title}\small\textbullet}
+\setbeamertemplate{itemize subsubitem}{\color{title}\tiny\textbullet}
+
+\setbeamertemplate{page number in head/foot}{}
+\setbeamertemplate{footline}{}
+
+\setbeamersize{text margin left=2mm, text margin right=2mm}
+
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{fit}
+
+\newcommand{\ark}{\textsc{ArKanjo}}
+
+\usetikzlibrary{positioning,arrows.meta}
+
+\begin{document}
+
+\begin{frame}
+
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners=2pt, minimum height=2.0cm,
+                minimum width=3.4cm, align=center, font=\footnotesize},
+    >={Stealth}]
+  \node[box] (in) {Código do\\ projeto};
+  \node[box, fill=blue!15, right=0.4cm of in, minimum width=3.9cm, text=black] (parser) {Function Parser\\ Tree-sitter};
+  \node[box, below=0.4cm of parser, minimum width=3.9cm, text=text] (funcs) {Funções extraídas:\\ assinatura, corpo,\\metadados};
+  \draw[->] (in) -- (parser);
+  \draw[->] (parser) -- (funcs);
+  \node[box, fill=teal, draw=teal, right=0.4cm of parser, minimum width=3.9cm, text=teal] (finder_transparent) {Duplication Finder:\\ TF-IDF / AST\\/ \emph{embeddings}};
+  \node[box, below=0.4cm of finder_transparent, minimum width=3.9cm, fill=teal, draw=teal, text=teal] (db_transparent) {Base de duplicações:\\ pares e\\similaridades};
+  \node[draw, dashed, inner sep=5pt, fit=(parser)(finder_transparent)(funcs)(db_transparent),
+        label={[font=\footnotesize]above:Preprocessor (\texttt{arkanjo preprocessor build})}] {};
+  \pause
+  \node[box, fill=orange!25, right=0.4cm of parser, minimum width=3.9cm, text=black] (finder) {Duplication Finder:\\ TF-IDF / AST\\/ \emph{embeddings}};
+  \node[box, below=0.4cm of finder, minimum width=3.9cm, text=text] (db) {Base de duplicações:\\ pares e\\similaridades};
+  \node[box, fill=green!20, below=0.4cm of db, minimum width=3.9cm, text=black] (query) {Query Responder\\ consultas e\\análises};
+  \draw[->] (funcs) -- (finder);
+  \draw[->] (finder) -- (db);
+  \draw[->] (db) -- (query);
+\end{tikzpicture}
+
+\end{frame}
+
+\end{document}
+
+% lualatex slides.tex
+% magick -density 300 slides.pdf -quality 100 slide-%02d.png

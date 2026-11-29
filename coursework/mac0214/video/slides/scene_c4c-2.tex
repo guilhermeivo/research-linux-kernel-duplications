@@ -1,0 +1,131 @@
+\documentclass{beamer}
+
+\usepackage{mstyle-slides}
+
+\usepackage[brazil]{babel}
+
+\usepackage{fontspec}
+
+\setsansfont{JetBrains Mono}
+\setmonofont{JetBrains Mono}
+
+\definecolor{title}{HTML}{E8923A}
+\definecolor{text}{HTML}{E8EEF0}
+\definecolor{teal}{HTML}{0E1A20}
+
+\setbeamercolor{title}{fg=title}
+\setbeamercolor{background canvas}{bg=teal}
+\setbeamercolor{normal text}{fg=text}
+\setbeamercolor{math text}{fg=text}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.4cm}
+    \color{title}
+    \textbf{\insertframetitle}
+    \par
+}
+
+\setbeamertemplate{itemize item}{\color{title}\large\textbullet}
+\setbeamertemplate{itemize subitem}{\color{title}\small\textbullet}
+\setbeamertemplate{itemize subsubitem}{\color{title}\tiny\textbullet}
+
+\setbeamertemplate{page number in head/foot}{}
+\setbeamertemplate{footline}{}
+
+\setbeamersize{text margin left=2mm, text margin right=2mm}
+
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{fit}
+\usetikzlibrary{positioning,arrows.meta}
+
+\newcommand{\ark}{\textsc{ArKanjo}}
+
+\definecolor{v070}{HTML}{2C6478}
+\colorlet{grade}{text!15!teal}
+
+\begin{document}
+
+\colorlet{dot}{v070!65!white}
+
+\newcommand{\pt}[2]{({\scx*(log10(#1)+\xo)},{\scy*(log10(#2)-\yo)})}
+
+\begin{frame}
+\begin{center}
+\begin{tikzpicture}
+    \def\scx{2.2}
+    \def\scy{4.0}
+    \def\xmin{0.25}
+    \pgfmathsetmacro{\xo}{-log10(\xmin)}
+    \pgfmathsetmacro{\yo}{log10(19)}
+
+    \foreach \t/\l in {1/1min, 10/10min, 60/1h, 600/10h, 1440/1d}{
+        \draw[draw=grade, line width=0.4pt] \pt{\t}{19} -- \pt{\t}{540};
+        \draw[draw=text] \pt{\t}{19} -- ++(0,-0.08);
+        \node[anchor=north, font=\footnotesize, yshift=-2pt] at \pt{\t}{19} {\l};
+    }
+
+    \foreach \y in {20, 50, 100, 200, 500}{
+        \draw[draw=grade, line width=0.4pt] \pt{\xmin}{\y} -- \pt{13000}{\y};
+        \draw[draw=text] \pt{\xmin}{\y} -- ++(-0.08,0);
+        \node[anchor=east, font=\footnotesize, xshift=-2pt] at \pt{\xmin}{\y} {\y\,$\times$};
+    }
+
+    \draw[draw=text, line width=0.6pt] \pt{\xmin}{540} -- \pt{\xmin}{19} -- \pt{13000}{19};
+
+    \node[anchor=north, yshift=-0.6cm] at \pt{57}{19} {Tempo na v0.5.1};
+    % shift ANTES do rotate, para deslocar no referencial global
+    \node[shift={(-1.35,0)}, anchor=south, rotate=90] at \pt{\xmin}{101}
+        {Aceleração da v0.7.0-rc};
+
+    \pause
+
+    \fill[dot] \pt{0.89}{22} circle (3pt);
+    \node[anchor=base east, xshift=-6pt, yshift=4pt, font=\footnotesize]
+        at \pt{0.89}{22} {nginx};
+
+    \pause
+
+    \fill[dot] \pt{3.4}{29} circle (3pt);
+    \node[anchor=base east, xshift=-6pt, yshift=4pt, font=\footnotesize]
+        at \pt{3.4}{29} {httpd};
+
+    \pause
+
+    \fill[dot] \pt{5.1}{64} circle (3pt);
+    \node[anchor=base east, xshift=-6pt, yshift=4pt, font=\footnotesize]
+        at \pt{5.1}{64} {git};
+
+    \pause
+
+    \fill[dot] \pt{63}{94} circle (3pt);
+    \node[anchor=base east, xshift=-6pt, yshift=4pt, font=\footnotesize]
+        at \pt{63}{94} {cpython};
+
+    \pause
+
+    \fill[dot] \pt{5700}{345} circle (3pt);
+    \node[anchor=base east, xshift=-6pt, yshift=4pt, font=\footnotesize]
+        at \pt{5700}{345} {linux};
+
+    \pause
+
+    \draw[gray, dashed, line width=0.8pt] \pt{0.52}{22} -- \pt{9100}{412};
+
+    \node[anchor=south east, xshift=-3pt, yshift=3pt, font=\footnotesize, name=leg]
+        at \pt{13000}{19} {ajuste log-log (inclinação 0,30)};
+    \draw[gray, dashed, line width=0.8pt]
+        ([xshift=-1.1cm]leg.west) -- ([xshift=-0.2cm]leg.west);
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\end{document}
+
+% lualatex slides.tex
+% magick -density 300 slides.pdf -quality 100 slide-%02d.png

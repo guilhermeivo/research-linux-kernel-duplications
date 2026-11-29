@@ -1,0 +1,98 @@
+\documentclass{beamer}
+
+\usepackage{mstyle-slides}
+
+\usepackage[brazil]{babel}
+
+\usepackage{fontspec}
+
+\setsansfont{JetBrains Mono}
+\setmonofont{JetBrains Mono}
+
+\definecolor{title}{HTML}{E8923A}
+\definecolor{text}{HTML}{E8EEF0}
+\definecolor{teal}{HTML}{0E1A20}
+
+\setbeamercolor{title}{fg=title}
+\setbeamercolor{background canvas}{bg=teal}
+\setbeamercolor{normal text}{fg=text}
+\setbeamercolor{math text}{fg=text}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.4cm}
+    \color{title}
+    \textbf{\insertframetitle}
+    \par
+}
+
+\setbeamertemplate{itemize item}{\color{title}\large\textbullet}
+\setbeamertemplate{itemize subitem}{\color{title}\small\textbullet}
+\setbeamertemplate{itemize subsubitem}{\color{title}\tiny\textbullet}
+
+\setbeamertemplate{page number in head/foot}{}
+\setbeamertemplate{footline}{}
+
+\setbeamersize{text margin left=2mm, text margin right=2mm}
+
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{fit}
+
+\newcommand{\ark}{\textsc{ArKanjo}}
+
+\definecolor{v070}{HTML}{2C6478}
+
+\usetikzlibrary{positioning,arrows.meta}
+
+\begin{document}
+
+\begin{frame}
+
+\begin{tikzpicture}[x=0.1cm]
+    \draw[->, gray] (0,0) -- (118,0);
+
+    \draw[gray] (0,0.12) -- (0,-0.12) node[below, font=\footnotesize, text=text] {ago};
+    \draw[gray] (31,0.12) -- (31,-0.12) node[below, font=\footnotesize, text=text] {set};
+    \draw[gray] (61,0.12) -- (61,-0.12) node[below, font=\footnotesize, text=text] {out};
+    \draw[gray] (92,0.12) -- (92,-0.12) node[below, font=\footnotesize, text=text] {nov};
+
+    \fill[v070] (3,0) circle (2pt);
+    \node[rotate=90, anchor=west, font=\footnotesize\ttfamily] at (3,0.15) {v0.5.1};
+
+    \pause
+
+    \fill[v070] (27,0) circle (2pt);
+    \node[rotate=90, anchor=west, font=\footnotesize\ttfamily] at (27,0.15) {v0.5.2};
+
+    \fill[v070] (71,0) circle (2pt);
+    \node[rotate=90, anchor=west, font=\footnotesize\ttfamily] at (71,0.15) {v0.5.3};
+
+    \fill[v070] (97,0) circle (2pt);
+    \node[rotate=90, anchor=west, font=\footnotesize\ttfamily] at (97,0.15) {v0.5.4};
+
+    \fill[v070] (100,0) circle (2pt);
+    \node[rotate=90, anchor=west, font=\footnotesize\ttfamily] at (100,0.15) {v0.6.0};
+
+    \fill[v070] (103,0) circle (2pt);
+    \node[rotate=90, anchor=west, font=\footnotesize\ttfamily] at (103,0.15) {v0.6.1};
+
+    \pause
+
+    \fill[orange!35] (69,-0.95) rectangle (114,-0.65);
+    \draw[orange!70!black, dashed] (69,-0.95) rectangle (114,-0.65);
+    \draw[->, orange!70!black] (114,-0.8) -- (118,-0.8);
+    \node[font=\footnotesize, anchor=north] at (91.5,-1.0)
+        {v0.7.0-rc em desenvolvimento};
+\end{tikzpicture}
+
+\end{frame}
+
+\end{document}
+
+% lualatex slides.tex
+% magick -density 300 slides.pdf -quality 100 slide-%02d.png

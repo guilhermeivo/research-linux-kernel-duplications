@@ -1,0 +1,63 @@
+\documentclass{beamer}
+
+\usepackage{mstyle-slides}
+
+\usepackage[brazil]{babel}
+
+\usepackage{fontspec}
+
+\setsansfont{JetBrains Mono}
+\setmonofont{JetBrains Mono}
+
+\definecolor{title}{HTML}{E8923A}
+\definecolor{text}{HTML}{E8EEF0}
+\definecolor{teal}{HTML}{0E1A20}
+
+\setbeamercolor{title}{fg=title}
+\setbeamercolor{background canvas}{bg=teal}
+\setbeamercolor{normal text}{fg=text}
+\setbeamercolor{math text}{fg=text}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.4cm}
+    \color{title}
+    \textbf{\insertframetitle}
+    \par
+}
+
+\setbeamertemplate{itemize item}{\color{title}\large\textbullet}
+\setbeamertemplate{itemize subitem}{\color{title}\small\textbullet}
+\setbeamertemplate{itemize subsubitem}{\color{title}\tiny\textbullet}
+
+\setbeamertemplate{page number in head/foot}{}
+\setbeamertemplate{footline}{}
+
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+\begin{document}
+
+\begin{frame}
+\begin{table}[ht!]
+    \centering
+    \caption{Configuração da máquina usada nas execuções.}
+    \label{tab:ambiente}
+    \begin{tabularx}{1.0\textwidth}{l >{\raggedright\arraybackslash}X}
+        \toprule
+        Componente & Configuração \\
+        \midrule
+        Processador     & Intel Xeon (Sapphire Rapids), 16 vCPUs, 1 \emph{thread} por núcleo \\
+        Memória         & 62 GiB \\
+        Virtualização   & KVM (virtualização completa) \\
+        Sistema         & Debian GNU/Linux 13.8 (trixie) \\
+        Compilador      & GCC (g++) 14.2.0 (Debian 14.2.0-19) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\end{frame}
+
+\end{document}
+
+% lualatex slides.tex
+% magick -density 300 slides.pdf -quality 100 slide-%02d.png

@@ -1,0 +1,26 @@
+:root {
+    --bg: #0E1A20;
+    --card: rgba(255, 255, 255, 0.103);
+
+    --fg: #E8EEF0;
+    --accent: #2C6478;
+    --accent2: #E8923A;
+    --red: #D9534F;
+
+    --text: #E8EEF0;
+    --muted: #e8eef0c0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    height: 100vh;
+    width: 100vw;
+}

@@ -1,0 +1,96 @@
+\documentclass{beamer}
+
+\usepackage{mstyle-slides}
+
+\usepackage[brazil]{babel}
+
+\usepackage{fontspec}
+
+\setsansfont{JetBrains Mono}
+\setmonofont{JetBrains Mono}
+
+\definecolor{title}{HTML}{E8923A}
+\definecolor{text}{HTML}{E8EEF0}
+\definecolor{teal}{HTML}{0E1A20}
+
+\setbeamercolor{title}{fg=title}
+\setbeamercolor{background canvas}{bg=teal}
+\setbeamercolor{normal text}{fg=text}
+\setbeamercolor{math text}{fg=text}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.4cm}
+    \color{title}
+    \textbf{\insertframetitle}
+    \par
+}
+
+\setbeamertemplate{itemize item}{\color{title}\large\textbullet}
+\setbeamertemplate{itemize subitem}{\color{title}\small\textbullet}
+\setbeamertemplate{itemize subsubitem}{\color{title}\tiny\textbullet}
+
+\setbeamertemplate{page number in head/foot}{}
+\setbeamertemplate{footline}{}
+
+\setbeamersize{text margin left=2mm, text margin right=2mm}
+
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{fit}
+\usetikzlibrary{positioning,arrows.meta}
+
+\newcommand{\ark}{\textsc{ArKanjo}}
+
+\definecolor{v070}{HTML}{2C6478}
+
+\newcommand{\dest}[1]{\textcolor{title}{\textbf{#1}}}
+
+\begin{document}
+
+\begin{frame}{Projeto real acha o que teste controlado não acha}
+\vspace{0.3cm}
+\begin{itemize}[<+->]
+    \setlength{\itemsep}{12pt}
+    \item arquivo com \dest{16 mil chaves}: derruba a análise inteira
+    \item duas funções com \dest{o mesmo nome}: falso negativo silencioso
+\end{itemize}
+\end{frame}
+
+\begin{frame}{O ganho só aparece em base grande}
+\vspace{0.3cm}
+\begin{itemize}[<+->]
+    \setlength{\itemsep}{12pt}
+    \item em repositório pequeno, a otimização parece modesta
+    \item limiar \dest{0,80} vs \dest{1,00}: Linux leva \dest{${\sim}23{\times}$} mais tempo
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Detectar é só o começo; decidir o que refatorar é o trabalho}
+\vspace{0.3cm}
+\begin{itemize}[<+->]
+    \setlength{\itemsep}{10pt}
+    \item separar código \dest{gerado}, \dest{de terceiros} e \dest{de teste}
+    \item a duplicação é intencional?
+    \item o histórico mostra que ela já custou algo?
+    \item visualizações guiam onde olhar, mas perdem \dest{quais funções}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Limitações}
+\vspace{0.3cm}
+\begin{itemize}[<+->]
+    \setlength{\itemsep}{12pt}
+    \item cada configuração rodou \dest{uma vez}, em VM, sem variância
+    \item o ganho da 0.7.0-rc \dest{mistura várias mudanças}
+\end{itemize}
+\end{frame}
+
+\end{document}
+
+% lualatex slides.tex
+% magick -density 300 slides.pdf -quality 100 slide-%02d.png

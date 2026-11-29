@@ -1,0 +1,9 @@
+media/
+audio/
+project/
+slides/*.png
+slides/*.pdf
+frame_*.png
+*.mkv
+*.mp4
+roteiro.md

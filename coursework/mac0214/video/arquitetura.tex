@@ -1,0 +1,43 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{fit}
+
+\newcommand{\ark}{\textsc{ArKanjo}}
+
+\usetikzlibrary{positioning,arrows.meta}
+
+\begin{document}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners=2pt, minimum height=0.9cm,
+                minimum width=3.4cm, align=center, font=\small},
+    >={Stealth}]
+  \node[box] (in) {Código do\\ projeto};
+  \node[box, fill=blue!15, right=0.3cm of in, minimum width=3.9cm] (parser) {Function Parser\\\footnotesize Tree-sitter};
+  \node[box, fill=orange!25, right=0.3cm of parser, minimum width=3.9cm] (finder) {Duplication Finder\\\footnotesize TF-IDF / AST / \emph{embeddings}};
+  \node[box, below=0.3cm of parser, minimum width=3.9cm] (funcs) {Funções extraídas\\\footnotesize assinatura, corpo, metadados};
+  \node[box, below=0.3cm of finder, minimum width=3.9cm] (db) {Base de duplicações\\\footnotesize pares e similaridades};
+  \node[box, fill=green!20, below=0.3cm of db, minimum width=3.9cm] (query) {Query Responder\\\footnotesize consultas e análises};
+  \draw[->] (in) -- (parser);
+  \draw[->] (parser) -- (funcs);
+  \draw[->] (funcs) -- (finder);
+  \draw[->] (finder) -- (db);
+  \draw[->] (db) -- (query);
+  \node[draw, dashed, inner sep=2pt, fit=(parser)(finder)(funcs)(db),
+        label={[font=\footnotesize]above:Preprocessor (\texttt{arkanjo preprocessor build})}] {};
+\end{tikzpicture}
+\caption{Arquitetura do \ark{}.}
+\label{fig:arquitetura}
+\end{figure}
+
+\end{document}
