@@ -1,0 +1,85 @@
+\section{Methodology}
+\label{chp:meth}
+
+The study combines two methods. The first is mining the kernel repository, which answers RQ1 and RQ2 at scale. The second is participant observation \cite{seaman2008,gold1958}, the method our group has used since the first deduplication study \cite{arcanjo2026techdebt}: instead of only reading the history, the student takes part in the community by sending patches and following their review. Here it serves RQ3. A missing fix found in the history is only a hypothesis until someone proposes the change to the people who maintain that code and sees how they respond. Figure~\ref{fig:pipeline} shows the four steps.
+
+\begin{figure}[h]
+\centering
+\begin{singlespace}
+\small
+\setlength{\fboxsep}{4pt}
+\fbox{\parbox{3cm}{\centering\textbf{Detection}\\ \arkanjo{} on each version}}
+$\rightarrow$
+\fbox{\parbox{3cm}{\centering\textbf{Genealogies}\\ mapping across versions and commits}}
+$\rightarrow$
+\fbox{\parbox{3cm}{\centering\textbf{Fixes}\\ \texttt{Fixes:}, stable, CVEs}}
+$\rightarrow$
+\fbox{\parbox{3cm}{\centering\textbf{Analysis}\\ statistics, manual checks, participant observation}}
+\end{singlespace}
+\caption{Steps of the proposed methodology.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Detecting clones in successive versions}
+
+% existem projetos que tentam juntar os dois historicos, eu nao verifiquei como e se funcionam,
+% mas sei que existe
+We will join \texttt{linux-history} and the mainline repository into one history using Git replace references, so that standard Git commands see the old commits as ancestors of 2.6.12-rc2. This history has three periods with different levels of detail, summarized in Table~\ref{tab:periods}. Before 2.4.0 we only have releases, so the analysis there is release by release. From 2.4.0 onward we also have commits.
+
+\begin{table}[h]
+\centering
+\begin{singlespace}
+\small
+\begin{tabular}{p{3.3cm}p{3.6cm}p{2.6cm}p{4.6cm}}
+\toprule
+Period & Source & Granularity & Bug-fix evidence\\
+\midrule
+0.01 to 2.4.0 (1991--2001) & \texttt{linux-history}, releases & one snapshot per release & release notes only\\
+2.4.0 to 2.6.12-rc2 (2001--2005) & \texttt{linux-history}, BitKeeper import & commits & commit messages\\
+2.6.12-rc2 to today & mainline Git & commits & \texttt{Fixes:}, stable tags, CVEs, mailing lists\\
+\bottomrule
+\end{tabular}
+\end{singlespace}
+\caption{Periods of the kernel history used in this project.}
+\label{tab:periods}
+\end{table}
+
+\arkanjo{} will run on each release with the 90\% and 100\% similarity thresholds used during the scholarship in Brazil, on the subsystems chosen with the supervisor, for the releases in which they exist, and on the whole kernel for a sample of releases. The temporal mode, in \arkanjo{} or in another tool that we adopt after evaluating it, will hash the body of each function and only reprocess functions that changed since the previous version. In \arkanjo{}, this reuses the duplication cache that the tool already keeps.
+
+% rodar o tree-sitter em versoes de codigo c antiga pode causar algo?
+% antes eles usavam outra formatacao de codigo
+% https://www.gnu.org/software/c-intro-and-ref/manual/html_node/Old_002dStyle-Function-Definitions.html
+
+\subsection{Clone genealogies and commit-level tracking}
+
+Each pair of duplicated functions will be followed across versions. A function is identified by its file path and name. When a file is renamed or moved, Git's rename detection reconnects the function to its new path, and when a function itself is renamed, we match it to its old version by the similarity of their bodies. At each step, the pair is labeled with the evolution patterns used in clone genealogies \cite{kim2005}: unchanged, consistent change, inconsistent change, copy added, or copy removed.
+
+Where commit-level data exists, we go one step further and identify which commits changed each copy between two releases, using \texttt{git log -L :function:file}. Each commit is then marked as touching only one of the two copies or both. A commit that changes only one copy is a candidate for a fix that did not reach its duplicate. To decide whether changes made to different copies are the same change, we compare the modified lines after normalizing identifiers, in the same spirit as Type 2 clone detection \cite{roy2009}. Because following functions through old code depends on how Git recognizes function boundaries, we will also check a sample of the mappings by hand in each period to estimate the error of this step.
+
+\subsection{Finding fixes and inconsistent fixes}
+
+We will identify bug-fixing commits using several kinds of evidence, which we keep separate because they are not equally reliable: (i) the \texttt{Fixes:} tag \cite{kernel-patches}; (ii) the request for backporting to stable releases (\texttt{Cc: stable@vger.kernel.org}); (iii) the commits listed in CVE records published by the kernel community \cite{kernel-cve}; (iv) \texttt{Reported-by:} tags from automated tools such as syzbot; and (v) keywords in commit messages, which are the only evidence available for the BitKeeper period. When no \texttt{Fixes:} tag names the bug-inducing commit, we will estimate it with a technique such as SZZ, chosen with the supervisor \cite{sliwerski2005}.
+
+For recent commits, the \texttt{Link:} tag gives the Message-ID of the review discussion, which we can look up in \textsc{LKML5Ws} \cite{lkml5ws}. For commits without that tag, we reuse the commit-matching procedure of \textsc{LKlones} \cite{lklones2027}. Its published links only cover threads flagged as related to duplication, so we will run the matching over the other threads ourselves.
+
+For each fix applied to one copy of a duplicated function, we look at what happened to the other copy and classify the fix as:
+\begin{itemize}
+\item \textbf{propagated}, if an equivalent change to the other copy appears in the same commit or patch series;
+\item \textbf{propagated late}, if an equivalent change appears in a later commit, in which case we record the delay between the two fixes;
+\item \textbf{not propagated}, if the other copy never receives an equivalent change before it is removed or before the latest version.
+\end{itemize}
+We also check whether the faulty code was actually present in the other copy when the fix was applied, so that a fix that was simply not needed there is not counted as missing.
+
+\subsection{Analysis}
+
+For RQ1, we will compute, per subsystem and period, the number of clone pairs per version, the rate at which pairs appear and disappear, and how long each pair lives. Many pairs still exist at the end of the history, so lifetimes are incomplete, and we will use survival analysis to account for this. For RQ2, we will compute the share of fixes in duplicated functions that were not propagated and the distribution of propagation delays, also with survival analysis. We will compare subsystems with each other, and we will compare pairs created by copying a driver from one hardware generation to the next with all other pairs. This tests, on the history, the driver forking situation we saw in code review \cite{arcanjo2026techdebt}.
+
+For RQ3, we will inspect a sample of the non-propagated fixes to check whether the bug is still present in the current kernel. Each case is labeled as bug still present, bug not applicable to the other copy (for example, because the hardware differs), or unclear.
+
+\subsection{Participant observation}
+
+For the confirmed bugs, the student will act as a complete participant \cite{gold1958}. He will write the patches that carry the missing fix to the other copies, send them to the subsystem mailing lists, and answer reviews until each series is merged, rejected, or left without response. This is the role he played in the scholarship in Brazil, and the same procedure will be followed: patches first go through our group's internal Lore instance, where continuous integration checks that they apply, build and boot, and only then go to the official lists.
+
+For each series, the student will keep field notes with the reviewers' arguments for accepting, changing or rejecting the fix, and will check whether they fit the five situations in which maintainers tolerate duplication \cite{arcanjo2026techdebt,techdebt2027} or point to a new one.
+
+The observation adds two things that mining cannot give us. Maintainers can say whether a copy was left unfixed on purpose, which is the hardest case to tell apart in the history. Their response also shows whether a known inconsistent fix makes a deduplication patch easier to accept, since it gives the change a concrete reason beyond removing lines.

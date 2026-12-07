@@ -16,6 +16,7 @@ The goal of this project is to describe how function-level clones evolve over th
 \item add a temporal mode to \arkanjo{} that runs detection on successive versions and reuses results for functions that did not change, or investigate an existing tool that provides this capability;
 \item build a single history of the kernel from \texttt{linux-history} and the mainline repository, and compute clone genealogies over it, linking each change to its commit when commit-level data exists;
 \item identify bug-fixing commits that touch duplicated functions, using the commit metadata available in each period, and classify each fix as propagated, propagated late, or not propagated;
+% adicionar uma observacao que isso pode ser realizado apenas depois da BEPE, por causa do tempo?
 \item manually check a sample of the fixes that were not propagated and, when the bug is confirmed, report it to the kernel community following the appropriate process and document the review through participant observation;
 \end{enumerate}
 \endgroup
