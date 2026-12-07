@@ -1,0 +1,21 @@
+\section{Objectives}
+\label{chp:objs}
+
+The goal of this project is to describe how function-level clones evolve over the history of the Linux kernel and how often bug fixes reach only one of the copies. Three research questions (RQ) guide the work:
+
+\begin{itemize}
+\item[\textbf{RQ1.}] How do function-level clones appear, persist and disappear across kernel versions, and how does this differ between subsystems?
+\item[\textbf{RQ2.}] How often is a bug fix applied to only one copy of a duplicated function, and how long does it take for the fix to reach the other copies?
+\item[\textbf{RQ3.}] Do the fixes that never reached the other copies point to bugs that are still present in the current kernel?
+\end{itemize}
+
+\noindent The specific objectives are:
+\begingroup
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\begin{enumerate}
+\item add a temporal mode to \arkanjo{} that runs detection on successive versions and reuses results for functions that did not change, or investigate an existing tool that provides this capability;
+\item build a single history of the kernel from \texttt{linux-history} and the mainline repository, and compute clone genealogies over it, linking each change to its commit when commit-level data exists;
+\item identify bug-fixing commits that touch duplicated functions, using the commit metadata available in each period, and classify each fix as propagated, propagated late, or not propagated;
+\item manually check a sample of the fixes that were not propagated and, when the bug is confirmed, report it to the kernel community following the appropriate process and document the review through participant observation;
+\end{enumerate}
+\endgroup
