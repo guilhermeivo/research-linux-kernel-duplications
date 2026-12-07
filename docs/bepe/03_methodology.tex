@@ -76,6 +76,10 @@ For RQ1, we will compute, per subsystem and period, the number of clone pairs pe
 
 For RQ3, we will inspect a sample of the non-propagated fixes to check whether the bug is still present in the current kernel. Each case is labeled as bug still present, bug not applicable to the other copy (for example, because the hardware differs), or unclear.
 
+\subsection{Visualizing clone evolution}
+
+The visualizations will serve as supporting instruments for RQ1, RQ2, and RQ3 rather than constituting a separate research method. They will provide complementary perspectives on code clone distribution and evolution, helping to characterize relationships between duplicated code fragments across directories and releases, as well as the evolution of their associated changes over time. Additionally, they will support the statistical analysis and manual inspection of non-propagated fixes, providing contextual information about changes, fix propagation, and associated review discussions. These visualizations will complement the results obtained through the existing duplication detection and temporal analysis processes.
+
 \subsection{Participant observation}
 
 For the confirmed bugs, the student will act as a complete participant \cite{gold1958}. He will write the patches that carry the missing fix to the other copies, send them to the subsystem mailing lists, and answer reviews until each series is merged, rejected, or left without response. This is the role he played in the scholarship in Brazil, and the same procedure will be followed: patches first go through our group's internal Lore instance, where continuous integration checks that they apply, build and boot, and only then go to the official lists.
