@@ -1,0 +1,41 @@
+\section{Work plan and schedule}
+\label{chp:work-plan}
+
+% TODO: no relatorio da fapesp tinha deixado 4 meses, mas me lembro de ser 3 meses,
+% confirmar esse work_plan
+
+The internship will last three months, from March to May 2027, at URJC under the supervision of Prof.\ Gregorio Robles, subject to approval by FAPESP. In January and February 2027, still under the scholarship in Brazil, the student will implement the first version of the temporal mode in \arkanjo{}, or evaluate an existing tool that provides it, and prepare a local mirror with \texttt{linux-history} joined to the mainline repository. That way the internship can start with the analysis itself. The activities during the internship are:
+
+\begingroup
+\renewcommand{\labelenumi}{\textbf{A\arabic{enumi}.}}
+\begin{enumerate}
+\item Joining the group, presenting the project and refining the protocol with the supervisor, including the choice of additional subsystems and of the method for identifying bug-inducing commits.
+\item Running \arkanjo{} on the selected versions.
+\item Building genealogies and tracking commits, with a manual check of a sample.
+\item Identifying fixes and classifying their propagation.
+\item Statistical analysis and manual inspection of non-propagated fixes.
+\item Patches for confirmed bugs and start of the follow-up of their review (participant observation).
+\end{enumerate}
+\endgroup
+
+\begin{table}[h]
+\centering
+\begin{singlespace}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{March 2027} & \multicolumn{2}{c}{April 2027} & \multicolumn{2}{c}{May 2027}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Activity & F1 & F2 & F3 & F4 & F5 & F6\\
+\midrule
+A1 & \cmark & & & & & \\
+A2 & \cmark & \cmark & & & & \\
+A3 & & \cmark & \cmark & & & \\
+A4 & & & \cmark & \cmark & & \\
+A5 & & & & \cmark & \cmark & \\
+A6 & & & & & \cmark & \cmark \\
+\bottomrule
+\end{tabular}
+\end{singlespace}
+\caption{Internship schedule by fortnight (F1 to F6), from March to May 2027.}
+\label{tab:schedule}
+\end{table}
