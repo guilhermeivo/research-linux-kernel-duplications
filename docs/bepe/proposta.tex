@@ -1,0 +1,54 @@
+\documentclass[12pt]{article}
+
+\input{config.tex}
+
+\graphicspath{{figs/}}
+\usepackage{subcaption}
+
+
+\newcommand{\urlttlight}[1]{\texttt{\url{#1}}}
+\newcommand{\urltt}[1]{\textbf{\texttt{\url{#1}}}}
+\newcommand{\hreftt}[2]{\textbf{\texttt{\href{#1}{#2}}}}
+\newcommand{\seeurl}[1]{\footnote{See~\urltt{#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\arkanjo}{\textsc{ArKanjo}}
+
+\begin{document}
+\onehalfspacing
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% CAPA %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\thispagestyle{empty}
+
+\begin{center}
+University of São Paulo\\
+Institute of Mathematics, Statistics, and Computer Science\\
+Computer Science Department\\
+--\\
+\textit{Research Project for a Research Abroad Fellowship (BEPE)
+\\São Paulo Research Foundation (FAPESP)}\\
+
+\hfill\\
+
+\begin{Large}
+    \textbf{How Code Clones Evolve in the Linux Kernel:\\ Tracking Duplicated Functions and Inconsistent Fixes Across Three Decades of History}
+\end{Large}
+
+\hfill\\
+
+\textbf{Student}: Guilherme Ivo Bozi\\
+\textbf{Advisor}: Paulo Meirelles\\
+\textbf{International Co-advisor}: Gregorio Robles\\
+\end{center}
+
+\begin{abstract}
+Duplicated code is a well-known form of technical debt. When one copy of a function receives a bug fix and the other copies do not, the bug stays in the system. In the Linux kernel, duplication is common in device drivers, many of which started as copies of drivers for earlier hardware generations. During the scholarship in Brazil, the student used the \arkanjo{} tool to find function-level duplicates, submitted deduplication patches, and mentored students who did the same; 10 of the 17 patch series we followed were merged. All of that work, however, looks at a single snapshot of the code. This project adds the time dimension. We will run \arkanjo{} on successive versions of the kernel, starting from the pre-Git releases kept in the \texttt{linux-history} repository, track every pair of duplicated functions down to the commits that changed each copy, and find bug fixes that reached only one of the copies. For each such fix, we will check whether and when it reached the others, and whether the bug is still present today. \\
+
+\noindent\textbf{Keywords}: code duplication; software evolution; mining software repositories; Linux kernel; free software.
+\end{abstract}
+
+%\newpage
+\bibliographystyle{apalike}
+\bibliography{proposta.bib}
+
+%\printbibliography
+\end{document}
